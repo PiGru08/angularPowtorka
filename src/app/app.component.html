@@ -1,0 +1,29 @@
+<form (ngSubmit)="formularz()">
+  <div class="form-group">
+    <label for="imieInput">Imię</label>
+    <input [(ngModel)]="imie" placeholder="Wpisz imię" [disabled]="blokada" name="imieInput" type="text" class="form-control" id="imieInput">
+  </div>
+  <div class="form-group">
+    <label for="normalneBiletyInput">Ilość biletów normalnych</label>
+    <input [(ngModel)]="liczbaBiletowNormalnych" value="0" [disabled]="blokada" name="normalneBiletyInput" type="number" class="form-control" id="normalneBiletyInput">
+  </div>
+  <div class="form-group">
+    <label for="ulgoweBiletyInput">Ilość biletów ulgowych</label>
+    <input [(ngModel)]="liczbaBiletowUlgowych" value="0" [disabled]="blokada" name="ulgoweBiletyInput" type="number" class="form-control" id="ulgoweBiletyInput">
+  </div>
+  <div class="form-group">
+    <label for="rozwijanaInput">Rodzaj ulgi</label>
+    <select [(ngModel)]="wybranaUlga" class="form-group" name="rozwijanaInput" id="rozwijanaInput">
+      @for (item of listaUlg; track $index) {
+        <option>{{item}}</option>
+      }
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="checkBoxInput">Karta dużej rodziny</label>
+    <input type="checkbox" [(ngModel)]="czyKarta" class="form-check-input" name="checkBoxInput" id="checkBoxInput" >
+  </div>
+  <p >{{wynik}}</p>
+  <input  type="submit"  class="btn btn-primary" value="Zarezerwuj">
+  <p >{{wynik2}}</p>
+</form>
